@@ -1,0 +1,247 @@
+.processSection {
+  position: relative;
+  background: var(--bg-obsidian);
+  color: var(--text-inverse);
+  padding: var(--section-pad) 5%;
+  overflow: clip;
+}
+
+.rail {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(217, 22, 35, 0.04) 38%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: min(90vw, 900px);
+  height: min(90vw, 900px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(198, 168, 124, 0.12) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.intro {
+  max-width: 38rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tagline::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentcolor;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  margin-top: 1rem;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin-top: 1rem;
+  color: var(--text-inverse-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold),
+    rgba(198, 168, 124, 0.25) 55%,
+    rgba(198, 168, 124, 0.08)
+  );
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.35s var(--ease-out-expo);
+}
+
+.timelineVisible::before {
+  transform: scaleX(1);
+}
+
+.timeline > div {
+  min-height: 100%;
+  display: flex;
+}
+
+.stepWrap {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  padding-bottom: 0.25rem;
+  border-radius: calc(var(--radius-md) + 4px);
+  transition:
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.stepWrapActive {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 0 1px rgba(198, 168, 124, 0.18);
+}
+
+.stepWrapActive .stepNum {
+  border-color: rgba(198, 168, 124, 0.55);
+  color: #f0e6d4;
+  box-shadow:
+    0 0 0 1px rgba(198, 168, 124, 0.2),
+    0 0 32px rgba(198, 168, 124, 0.12);
+}
+
+.stepWrapActive .step h4 {
+  color: #faf8f4;
+}
+
+.step {
+  position: relative;
+}
+
+.stepNum {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--border-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+  transition:
+    transform 0.5s var(--ease-spring),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease;
+}
+
+.step:hover .stepNum {
+  transform: scale(1.06);
+  border-color: rgba(198, 168, 124, 0.45);
+  box-shadow: 0 0 0 6px rgba(198, 168, 124, 0.08);
+}
+
+.step h4 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  color: var(--text-inverse-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .timeline::before {
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: 27px;
+    transform: scaleY(0);
+    transform-origin: center top;
+    background: linear-gradient(
+      180deg,
+      var(--accent-gold),
+      rgba(198, 168, 124, 0.15)
+    );
+  }
+
+  .timelineVisible::before {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline::before {
+    transition: none;
+    transform: scaleX(1);
+  }
+
+  .timelineVisible::before {
+    transform: scaleX(1);
+  }
+
+  .stepNum,
+  .step:hover .stepNum {
+    transition: none;
+    transform: none;
+  }
+
+  .stepWrap,
+  .stepWrapActive {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .timeline::before {
+    transform: scaleY(1);
+  }
+
+  .timelineVisible::before {
+    transform: scaleY(1);
+  }
+}

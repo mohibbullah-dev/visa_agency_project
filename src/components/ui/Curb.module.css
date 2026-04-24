@@ -1,0 +1,33 @@
+.curb {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+}
+
+.curb svg {
+  display: block;
+  width: 100%;
+  height: clamp(52px, 9vw, 100px);
+  vertical-align: middle;
+}
+
+.path {
+  fill: var(--curb-fill, var(--bg-obsidian));
+}
+
+/* Optional soft shadow under wave */
+.shadow {
+  filter: drop-shadow(0 -6px 24px rgba(10, 10, 11, 0.06));
+}
+
+.shadowStrong {
+  filter: drop-shadow(0 -10px 36px rgba(10, 10, 11, 0.12));
+}
+
+.flip svg {
+  transform: scaleY(-1);
+  transform-origin: center;
+}

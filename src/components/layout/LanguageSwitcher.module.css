@@ -1,0 +1,74 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.65rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.active {
+  color: var(--text-inverse);
+  background: var(--bg-obsidian);
+  box-shadow: 0 2px 12px rgba(10, 10, 11, 0.12);
+}
+
+.active:hover {
+  color: var(--text-inverse);
+  background: var(--bg-obsidian);
+}
+
+.short {
+  line-height: 1;
+}
+
+.full {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .wrap:not(.compact) .full {
+    display: inline;
+    font-weight: 500;
+    font-size: 0.68rem;
+    max-width: 6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .wrap:not(.compact) .btn {
+    padding-inline: 0.75rem;
+  }
+}
+
+.compact .btn {
+  padding-inline: 0.5rem;
+}

@@ -1,0 +1,43 @@
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(145deg, #2fe06d, #25d366);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 36px rgba(37, 211, 102, 0.38),
+    0 0 0 0 rgba(37, 211, 102, 0.35);
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo);
+  z-index: 1001;
+  cursor: pointer;
+}
+
+.fab:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow:
+    0 18px 48px rgba(37, 211, 102, 0.45),
+    0 0 0 10px rgba(37, 211, 102, 0);
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .fab:hover {
+    transition: none;
+    transform: none;
+    animation: none;
+  }
+}
